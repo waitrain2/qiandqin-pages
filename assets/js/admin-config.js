@@ -3,6 +3,8 @@ window.QIANDQIN_ADMIN_CONFIG = {
   owner: "waitrain2",
   repo: "qiandqin",
   branch: "main",
+  pagesOwner: "waitrain2",
+  pagesRepo: "qiandqin-pages",
   iterations: 310000,
   salt: "tzXLd0sdu/sU4ytQJX7PiQ==",
   iv: "ctbbFngg5HHtIydE",

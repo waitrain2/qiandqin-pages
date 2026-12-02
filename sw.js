@@ -1,7 +1,7 @@
-/* qiandqin gallery — offline shell and image cache */
+﻿/* qiandqin gallery 鈥?offline shell and image cache */
 "use strict";
 
-var VERSION = "qiandqin-v12";
+var VERSION = "qiandqin-v13";
 var SHELL_CACHE = VERSION + "-shell";
 var IMAGE_CACHE = VERSION + "-images";
 
@@ -150,3 +150,4 @@ self.addEventListener("fetch", function (event) {
     })
   );
 });
+

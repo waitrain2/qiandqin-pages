@@ -417,10 +417,25 @@
     };
   }
 
+  function triggerPages() {
+    if (!cfg.pagesOwner || !cfg.pagesRepo || !token) return Promise.resolve();
+    return fetch(API + "/repos/" + cfg.pagesOwner + "/" + cfg.pagesRepo + "/dispatches", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ event_type: "qiandqin-update" }),
+      keepalive: true
+    }).catch(function () {});
+  }
+
   async function saveManifest(photos, add, remove, message) {
     var data = manifestData(photos);
     add.push({ path: "gallery.json", data: textBytes(JSON.stringify(data, null, 2)) });
     await commitFiles(add, remove, message);
+    triggerPages();
     if (window.QIANDQIN_REMOTE && QIANDQIN_REMOTE.cache) QIANDQIN_REMOTE.cache(photos);
     manifest = data;
     if (window.parent && window.parent !== window) {
