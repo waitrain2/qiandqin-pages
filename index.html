@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#1f2420">
+  <meta name="color-scheme" content="light">
+
+  <title>qiandqin · 照片集</title>
+  <meta name="description" content="qiandqin 的照片集。把喜欢的瞬间，留在这里。轻点照片放大，双指缩放查看细节。">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="qiandqin">
+  <meta property="og:title" content="qiandqin · 照片集">
+  <meta property="og:description" content="把喜欢的瞬间，留在这里。">
+  <meta property="og:url" content="https://qiandqin-9f4k2m.netlify.app/">
+  <meta property="og:image" content="https://qiandqin-9f4k2m.netlify.app/assets/img/og-cover.jpg">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/cover.jpg" as="image" media="(min-width: 701px)">
+  <link rel="preload" href="assets/img/cover-mobile.jpg" as="image" media="(max-width: 700px)">
+
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body>
+  <div id="page">
+    <a class="skip-link" href="#gallery">跳到照片</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="qiandqin 首页">qiandqin</a>
+        <div class="site-nav" aria-label="照片数量与管理">
+          <span class="nav-count"><span id="navCount">—</span> 张</span>
+          <button class="nav-manage" id="manageOpen" type="button" aria-haspopup="dialog" aria-controls="manageLayer">管理</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="qiandqin 照片集封面">
+        <picture class="hero-media" aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="assets/img/cover-mobile.jpg">
+          <img src="assets/img/cover.jpg" alt="" width="1400" height="856" fetchpriority="high">
+        </picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <p class="hero-kicker">照片日志</p>
+          <h1 class="hero-title">qiandqin</h1>
+          <p class="hero-sub">把喜欢的瞬间，留在这里。</p>
+          <p class="hero-meta"><span>2026</span><span class="meta-dot" aria-hidden="true"></span><span>照片集</span></p>
+        </div>
+
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="galleryTitle">
+        <div class="section-inner">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <p class="eyebrow">我们的照片</p>
+              <h2 class="section-title" id="galleryTitle">照片集<sup id="photoCount">—</sup></h2>
+            </div>
+            <div class="section-hint">
+              <p>轻点照片，放大查看</p>
+              <p class="hint-sub">双指缩放 · 左右滑动切换</p>
+            </div>
+          </div>
+
+          <div class="rule" aria-hidden="true"></div>
+
+          <div class="gallery" id="galleryGrid" aria-label="照片列表"></div>
+
+          <div class="gallery-loading" id="galleryLoading" role="status" aria-live="polite">
+            <span class="loading-card"></span>
+            <span class="loading-card"></span>
+            <span class="loading-card"></span>
+            <span class="loading-card"></span>
+            <p class="loading-text">正在取回照片…</p>
+          </div>
+
+          <p class="gallery-empty" id="galleryEmpty" hidden>照片正在路上。</p>
+
+          <noscript>
+            <p class="gallery-empty">请开启 JavaScript，才能浏览照片。</p>
+          </noscript>
+
+          <div class="gallery-end" aria-hidden="true">
+            <span class="end-line"></span>
+            <span class="end-text">未完待续</span>
+            <span class="end-line"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <p class="footer-quote">照片会替我们记得。</p>
+          <a class="back-to-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+        </div>
+
+        <p class="footer-wordmark" aria-hidden="true">qiandqin</p>
+
+        <div class="footer-meta">
+          <span>© 2026 qiandqin</span>
+          <span class="footer-dot" aria-hidden="true"></span>
+          <span>保留所有瞬间</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片查看器" aria-hidden="true">
+    <div class="lb-top">
+      <div class="lb-counter" aria-hidden="true">
+        <span id="lbCurrent">01</span>
+        <span class="lb-slash">/</span>
+        <span class="lb-total" id="lbTotal">10</span>
+      </div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭照片查看器">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-loader" id="lbLoader" aria-hidden="true"><span></span></div>
+      <img class="lb-image" id="lbImage" alt="" draggable="false">
+
+      <div class="lb-error" id="lbError" hidden>
+        <p>照片加载失败</p>
+        <button type="button" id="lbRetry">重新加载</button>
+      </div>
+
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张照片">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张照片">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <p class="lb-hint" id="lbHint" aria-hidden="true">双指缩放 · 双击放大</p>
+    </div>
+
+    <div class="lb-bottom">
+      <div class="lb-caption">
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-meta" id="lbMeta"></p>
+      </div>
+      <button class="lb-zoom" id="lbZoom" type="button" aria-label="放大照片" aria-pressed="false">
+        <svg class="icon-plus" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="M20 20l-4.4-4.4M10.5 7.7v5.6M7.7 10.5h5.6"/>
+        </svg>
+        <svg class="icon-minus" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="M20 20l-4.4-4.4M7.7 10.5h5.6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="manage-layer" id="manageLayer" aria-hidden="true" hidden>
+    <div class="manage-backdrop" id="manageBackdrop"></div>
+    <section class="manage-sheet" role="dialog" aria-modal="true" aria-label="管理照片">
+      <button class="manage-close" id="manageClose" type="button" aria-label="关闭管理">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <iframe class="manage-frame" id="manageFrame" title="照片管理" data-src="admin.html?embed=1"></iframe>
+    </section>
+  </div>
+
+  <p class="manage-toast" id="manageToast" role="status" aria-live="polite"></p>
+
+  <script src="assets/js/placeholders.js?v=12" defer></script>
+  <script src="assets/js/photos.js?v=12" defer></script>
+  <script src="assets/js/remote.js?v=12" defer></script>
+  <script src="assets/js/app.js?v=12" defer></script>
+  <script src="assets/js/manage.js?v=12" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+  </script>
+</body>
+</html>

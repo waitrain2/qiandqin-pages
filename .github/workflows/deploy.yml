@@ -1,0 +1,45 @@
+name: Deploy qiandqin gallery
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [qiandqin-update]
+  schedule:
+    - cron: "*/10 * * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Checkout private photo data
+        uses: actions/checkout@v4
+        with:
+          repository: waitrain2/qiandqin
+          token: ${{ secrets.PHOTO_TOKEN }}
+          path: photos-src
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude .github --exclude photos-src ./ _site/
+          cp photos-src/gallery.json _site/gallery.json
+          cp -r photos-src/photos _site/photos
+          cp -r photos-src/thumbs _site/thumbs
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

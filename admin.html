@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>照片管理 · qiandqin</title>
+  <script>
+    if (location.search.indexOf("embed=1") !== -1) {
+      document.documentElement.classList.add("admin-embed");
+    }
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-page">
+  <div class="admin-shell">
+    <header class="admin-header">
+      <a class="admin-brand" href="./">qiandqin</a>
+      <span class="admin-tag">照片管理</span>
+      <a class="admin-back" href="./">查看照片集 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-gate" id="gate">
+        <div class="admin-gate-card">
+          <p class="eyebrow">私人空间</p>
+          <h1>照片管理</h1>
+          <p class="admin-lead">输入管理密码，上传或删除照片。只有你和 TA 知道这串密码。</p>
+
+          <form class="admin-gate-form" id="gateForm">
+            <label class="admin-label" for="passcode">管理密码</label>
+            <div class="admin-input-row">
+              <input id="passcode" name="passcode" type="password" autocomplete="current-password" spellcheck="false" placeholder="输入密码">
+              <button id="gateButton" class="admin-primary" type="submit">进入</button>
+            </div>
+          </form>
+
+          <p class="admin-error" id="gateError" role="alert" hidden></p>
+          <p class="admin-fine">照片保存在你的私人空间里，只有拿到照片集链接的人能看到；本站已设置不被搜索引擎收录。</p>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <p class="eyebrow">照片列表</p>
+            <h1>照片管理</h1>
+            <p class="admin-count" id="countLine">已上传 0 张</p>
+          </div>
+          <button id="lockButton" class="admin-quiet" type="button">锁定</button>
+        </div>
+
+        <div class="admin-upload">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden>
+          <div class="admin-upload-copy">
+            <h2>上传新照片</h2>
+            <p>从手机相册一次选择多张。照片会自动压缩到长边 1600px，提交后约 1 分钟发布到照片集。</p>
+          </div>
+          <button id="pickButton" class="admin-primary" type="button">选择照片</button>
+          <p class="admin-progress" id="progressLine" aria-live="polite"></p>
+          <p class="admin-status" id="statusLine" role="status"></p>
+        </div>
+
+        <div class="admin-list-head">
+          <h2>已上传</h2>
+          <p>删除不需要的照片，约 1 分钟后照片集更新。</p>
+        </div>
+
+        <ul class="admin-list" id="adminList"></ul>
+        <p class="admin-empty" id="adminEmpty">还没有上传照片。照片集会继续显示示例照片。</p>
+
+        <p class="admin-note">管理密码只在本机本次浏览中保留；关闭页面后需要重新输入。</p>
+      </section>
+
+      <noscript>
+        <p class="admin-note">请开启 JavaScript，才能管理照片。</p>
+      </noscript>
+    </main>
+
+    <footer class="admin-footer">
+      <span>qiandqin · 私人空间</span>
+      <a href="./">返回照片集</a>
+    </footer>
+  </div>
+
+  <script src="assets/js/admin-config.js" defer></script>
+  <script src="assets/js/remote.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
